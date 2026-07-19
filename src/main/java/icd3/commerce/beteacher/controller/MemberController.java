@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import icd3.commerce.beteacher.entity.Member;
 import icd3.commerce.beteacher.service.MemberService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -19,7 +20,7 @@ public class MemberController {
 	private final PasswordEncoder passwordEncoder;
 
 	@PostMapping("/signup")
-	public MemberJoinResponse signUp(@RequestBody MemberJoinRequest request) {
+	public MemberJoinResponse signUp(@Valid @RequestBody MemberJoinRequest request) {
 		String encodedPassword = passwordEncoder.encode(request.getPassword());
 
 		Member member = request.toEntity();
