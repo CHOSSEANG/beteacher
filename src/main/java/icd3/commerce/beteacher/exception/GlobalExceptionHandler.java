@@ -1,0 +1,19 @@
+package icd3.commerce.beteacher.exception;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public ErrorResponse validExceptionHandler(MethodArgumentNotValidException ex) {
+
+		return ErrorResponse.of("code", "message", ex);
+	}
+}
