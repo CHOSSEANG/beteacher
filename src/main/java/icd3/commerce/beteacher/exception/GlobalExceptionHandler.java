@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public ErrorResponse validExceptionHandler(MethodArgumentNotValidException ex) {
+	public ResponseEntity<ErrorResponse> validExceptionHandler(MethodArgumentNotValidException ex) {
 
-		return ErrorResponse.of("code", "message", ex);
+		ErrorResponse response = ErrorResponse.of("Validation Failed", "입력값이 유효하지 않습니다.", ex);
+
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 	}
 }
