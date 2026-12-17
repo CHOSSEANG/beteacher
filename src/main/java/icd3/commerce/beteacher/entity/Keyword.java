@@ -29,6 +29,7 @@ public class Keyword {
 
 	private String keyword;
 
+	@Column(columnDefinition = "TEXT")
 	private String content;
 
 	@ManyToOne
