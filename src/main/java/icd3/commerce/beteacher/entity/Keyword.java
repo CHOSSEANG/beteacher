@@ -27,6 +27,10 @@ public class Keyword {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	private String keyword;
+
+	private String content;
+
 	@ManyToOne
 	Category categories;
 
