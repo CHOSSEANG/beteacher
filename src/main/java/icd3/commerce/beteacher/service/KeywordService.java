@@ -1,5 +1,7 @@
 package icd3.commerce.beteacher.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import icd3.commerce.beteacher.entity.Keyword;
@@ -25,6 +27,10 @@ public class KeywordService {
 	public Keyword read(long keywordId){
 		return keywordRepository.findById(keywordId)
 			.orElseThrow(() -> new IllegalArgumentException("Keyword not found"));
+	}
+
+	public List<Keyword> findAll(){
+		return keywordRepository.findAll();
 	}
 
 	public void delete(long keywordId){
