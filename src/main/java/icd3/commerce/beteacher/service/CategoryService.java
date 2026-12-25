@@ -27,5 +27,15 @@ public class CategoryService {
 		return categoryRepository.findAll();
 	}
 
+	public Category update(Category category) {
+		return categoryRepository.save(category);
+	}
 
+	public String delete(Long id) {
+		Category category = findById(id);
+
+		categoryRepository.delete(category);
+
+		return "Deleted";
+	}
 }
