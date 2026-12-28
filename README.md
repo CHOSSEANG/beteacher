@@ -27,7 +27,7 @@
 - `Member`: 회원 정보 (이메일 중복 방지, `Role`: `USER` / `ADMIN`)
 - `Category`: 학습 분류 (예: 강의, 책, 기술 스택별 구분)
 - `Keyword`: 학습 키워드 및 내용
-- `Note`: 키워드별 셀프 테스트 작성 노트 (`content`, `aiFeedback`, `selfFeedback`, 작성 시각)
+- `Note`: 키워드별 셀프 테스트 작성 노트 (`content`, `selfFeedback`, 작성 시각)
 
 ### API 및 기능
 - **회원 (`MemberController`)**
@@ -47,5 +47,5 @@
 
 - 다중 depth 카테고리 지원 및 카테고리/노트 API 완성
 - 키워드별 마크다운 셀프 테스트 노트 및 날짜·시간별 히스토리 조회
-- 셀프 테스트 노트 AI 피드백 / 셀프 피드백 기능
+- 셀프 테스트 노트 셀프 피드백 기능
 - Flutter 클라이언트 연동
