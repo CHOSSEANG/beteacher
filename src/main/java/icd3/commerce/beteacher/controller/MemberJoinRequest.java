@@ -32,11 +32,6 @@ public class MemberJoinRequest {
 
 	@NotBlank(message = "비밀번호 확인은 필수입니다.")
 	@NotNull
-	@Size(min = 8, max = 20, message = "비밀번호는 8자 이상 20자 이하여야 합니다.")
-	@Pattern(
-		regexp = "^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[!@#$%^&*()_+]).*$",
-		message = "비밀번호는 영문, 숫자, 특수문자를 모두 포함해야 합니다."
-	)
 	private String passwordCheck;
 
 	@NotBlank(message = "이름은 필수입니다.")
