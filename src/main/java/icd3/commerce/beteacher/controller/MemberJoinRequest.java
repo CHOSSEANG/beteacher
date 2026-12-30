@@ -31,11 +31,9 @@ public class MemberJoinRequest {
 	private String password;
 
 	@NotBlank(message = "비밀번호 확인은 필수입니다.")
-	@NotNull
 	private String passwordCheck;
 
 	@NotBlank(message = "이름은 필수입니다.")
-	@NotNull
 	private String name;
 
 	@AssertTrue(message = "비밀번호와 비밀번호 확인이 일치하지 않습니다. ")
