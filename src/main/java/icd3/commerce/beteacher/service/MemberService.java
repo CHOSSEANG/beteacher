@@ -1,5 +1,6 @@
 package icd3.commerce.beteacher.service;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import icd3.commerce.beteacher.entity.Member;
@@ -13,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 public class MemberService {
 
 	private final MemberRepository memberRepository;
+	private final PasswordEncoder passwordEncoder;
 
 	public Member findByUsername(String username) {
 		return memberRepository.findByName(username);
@@ -28,6 +30,10 @@ public class MemberService {
 
 	public Member signUp(Member member) {
 		validateDuplicateMember(member);
+
+		String encodedPassword = passwordEncoder.encode(member.getPassword());
+
+		member.setPassword(encodedPassword);
 
 		return memberRepository.save(member);
 	}
