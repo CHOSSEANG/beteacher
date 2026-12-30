@@ -3,6 +3,7 @@ package icd3.commerce.beteacher.service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import icd3.commerce.beteacher.controller.MemberJoinRequest;
 import icd3.commerce.beteacher.entity.Member;
 import icd3.commerce.beteacher.repository.MemberRepository;
 import jakarta.transaction.Transactional;
@@ -28,18 +29,18 @@ public class MemberService {
 		return memberRepository.save(member);
 	}
 
-	public Member signUp(Member member) {
-		validateDuplicateMember(member);
+	public Member signUp(MemberJoinRequest request) {
+		validateDuplicateMember(request);
 
-		String encodedPassword = passwordEncoder.encode(member.getPassword());
+		String encodedPassword = passwordEncoder.encode(request.getPassword());
 
-		member.setPassword(encodedPassword);
+		Member member = request.toEntity(encodedPassword);
 
 		return memberRepository.save(member);
 	}
 
-	private void validateDuplicateMember(Member member){
-		Member findMember = memberRepository.findByEmail(member.getEmail());
+	private void validateDuplicateMember(MemberJoinRequest request){
+		Member findMember = memberRepository.findByEmail(request.getEmail());
 		if(findMember != null){
 			throw new IllegalStateException("이미 가입된 회원입니다.");
 		}

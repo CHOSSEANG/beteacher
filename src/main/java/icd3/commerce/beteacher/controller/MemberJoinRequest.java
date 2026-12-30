@@ -7,10 +7,8 @@ import icd3.commerce.beteacher.entity.Role;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -41,10 +39,10 @@ public class MemberJoinRequest {
 		return Objects.equals(passwordCheck, password);
 	}
 
-	public Member toEntity() {
+	public Member toEntity(String encodedPassword) {
 		return Member.builder()
 			.email(email)
-			.password(password)
+			.password(encodedPassword)
 			.name(name)
 			.role(Role.USER)
 			.build();
