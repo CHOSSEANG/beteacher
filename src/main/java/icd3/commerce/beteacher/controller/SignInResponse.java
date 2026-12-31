@@ -1,10 +1,11 @@
 package icd3.commerce.beteacher.controller;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Getter
-@NoArgsConstructor
+@AllArgsConstructor(staticName = "of")
 public class SignInResponse {
 
 	private String accessToken;
