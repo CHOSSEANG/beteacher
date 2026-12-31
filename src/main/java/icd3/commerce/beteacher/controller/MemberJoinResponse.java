@@ -2,12 +2,12 @@ package icd3.commerce.beteacher.controller;
 
 import icd3.commerce.beteacher.entity.Member;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Setter
 @Getter
-@RequiredArgsConstructor
+@NoArgsConstructor
 public class MemberJoinResponse {
 
 	private String email;
