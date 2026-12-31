@@ -7,8 +7,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class SignInResponse {
 
-	String accessToken;
-	String refreshToken;
-	Long memberId;
-	String name;
+	private String accessToken;
+	private String refreshToken;
+	private Long memberId;
+	private String name;
 }
